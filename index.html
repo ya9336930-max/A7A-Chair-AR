@@ -1,176 +1,45 @@
-
 <!DOCTYPE html>
-<html lang="ar">
+<html>
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>A7A Chair AR</title>
+    <title>Taqaddom AR</title>
 
-  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
-
-  <style>
-    html, body {
-      margin: 0;
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background: black;
-      font-family: Arial, sans-serif;
-    }
-
-    #startBox {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      background: black;
-      color: white;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      padding: 20px;
-    }
-
-    #startButton {
-      background: #3478f6;
-      color: white;
-      border: 0;
-      padding: 18px 35px;
-      border-radius: 15px;
-      font-size: 20px;
-      margin-top: 25px;
-    }
-
-    #status {
-      margin-top: 25px;
-      font-size: 16px;
-    }
-
-    #hint {
-      position: fixed;
-      z-index: 10;
-      top: 15px;
-      left: 10px;
-      right: 10px;
-      text-align: center;
-      color: white;
-      background: rgba(0,0,0,.6);
-      padding: 12px;
-      border-radius: 10px;
-      pointer-events: none;
-    }
-  </style>
+    <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
 </head>
 
-<body>
+<body style="margin:0; overflow:hidden;">
 
-  <div id="startBox">
-    <h1>A7A Chair AR</h1>
-    <p>اضغط لبدء تجربة الواقع المعزز وتشغيل الكاميرا</p>
-    <button id="startButton">ابدأ التجربة</button>
-    <div id="status">في انتظار تشغيل الكاميرا</div>
-  </div>
-
-  <div id="hint">
-    وجّه الكاميرا إلى علامة A7A المطبوعة
-  </div>
-
-  <a-scene
-    mindar-image="
-      imageTargetSrc: ./targets.mind;
-      autoStart: false;
-      uiLoading: no;
-      uiScanning: yes;
-      uiError: yes;
-    "
+<a-scene
+    mindar-image="imageTargetSrc: ./targets.mind; autoStart: true;"
     color-space="sRGB"
-    renderer="colorManagement: true"
+    renderer="colorManagement: true, physicallyCorrectLights"
     vr-mode-ui="enabled: false"
     device-orientation-permission-ui="enabled: false">
 
     <a-assets>
-      <a-asset-item
-        id="chairModel"
-        src="./chair-raffles.glb">
-      </a-asset-item>
+        <a-asset-item
+            id="chairModel"
+            src="./Chair Raffles.glb">
+        </a-asset-item>
     </a-assets>
 
-    <a-camera
-      position="0 0 0"
-      look-controls="enabled: false">
-    </a-camera>
+    <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
 
-    <a-entity
-      id="target"
-      mindar-image-target="targetIndex: 0">
+    <a-entity mindar-image-target="targetIndex: 0">
 
-      <a-entity
-        gltf-model="#chairModel"
-        position="-0.087 0.068 0.017"
-        rotation="90 0 0"
-        scale="0.55 0.55 0.55">
-      </a-entity>
+        <a-gltf-model
+            src="#chairModel"
+            position="0 0 0.1"
+            rotation="0 0 0"
+            scale="0.2 0.2 0.2">
+        </a-gltf-model>
 
     </a-entity>
 
-  </a-scene>
-
-  <script>
-    const scene = document.querySelector("a-scene");
-    const button = document.getElementById("startButton");
-    const box = document.getElementById("startBox");
-    const status = document.getElementById("status");
-    const hint = document.getElementById("hint");
-
-    scene.addEventListener("loaded", () => {
-      status.textContent = "جاهز لتشغيل التجربة";
-    });
-
-    button.addEventListener("click", async () => {
-      button.disabled = true;
-      status.textContent = "جاري تشغيل الكاميرا...";
-
-      try {
-        const arSystem =
-          scene.systems["mindar-image-system"];
-
-        if (!arSystem) {
-          throw new Error("MindAR لم يتم تحميله");
-        }
-
-        await arSystem.start();
-
-        box.style.display = "none";
-
-      } catch (error) {
-        button.disabled = false;
-        status.textContent =
-          "خطأ: " + error.message;
-      }
-    });
-
-    scene.addEventListener("arReady", () => {
-      hint.textContent = "الكاميرا جاهزة، وجّهها إلى A7A";
-    });
-
-    scene.addEventListener("arError", () => {
-      status.textContent =
-        "حدث خطأ أثناء تشغيل الكاميرا";
-    });
-
-    const target = document.getElementById("target");
-
-    target.addEventListener("targetFound", () => {
-      hint.textContent = "تم التعرف على علامة A7A";
-    });
-
-    target.addEventListener("targetLost", () => {
-      hint.textContent = "وجّه الكاميرا إلى علامة A7A";
-    });
-  </script>
+</a-scene>
 
 </body>
 </html>
