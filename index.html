@@ -41,6 +41,36 @@
     </a-entity>
 
 </a-scene>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
 
+    const chair = document.querySelector("#chairModel3D");
+
+    chair.addEventListener("model-loaded", function () {
+
+        const model = chair.getObject3D("mesh");
+
+        model.traverse(function (node) {
+
+            if (node.isMesh) {
+
+                const materials = Array.isArray(node.material)
+                    ? node.material
+                    : [node.material];
+
+                materials.forEach(function (mat) {
+                    mat.map = null;
+                    mat.color.set("#D4AF37");
+                    mat.metalness = 0.7;
+                    mat.roughness = 0.3;
+                    mat.needsUpdate = true;
+                });
+            }
+        });
+
+    });
+
+});
+</script>
 </body>
 </html>
